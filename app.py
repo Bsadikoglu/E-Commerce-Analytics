@@ -3,6 +3,7 @@ import streamlit as st
 import pandas as pd
 import sqlite3
 from pathlib import Path
+from database import create_database
 
 st.set_page_config(
     page_title="E-Commerce Analytics",
@@ -18,7 +19,7 @@ def load_data():
 
     data["InvoiceDate"] = pd.to_datetime(data["InvoiceDate"])
     return data
-
+create_database()
 df = load_data()
 
 st.title("📊 E-Commerce Analytics Dashboard")
